@@ -1,0 +1,16 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: asr-flask-routing
+  namespace: default
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - asr-gateway
+  http:
+    - route:
+        - destination:
+            host: asr-flask
+            port:
+              number: 80
