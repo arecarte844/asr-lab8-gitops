@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: asr-flask
+spec:
+  type: LoadBalancer
+  loadBalancerSourceRanges:
+    - 81.33.207.84/32
+  selector:
+    app: asr-flask
+  ports:
+    - port: 80
+      targetPort: 8080
+      protocol: TCP
