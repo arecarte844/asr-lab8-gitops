@@ -1,21 +1,18 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: asr-flask-v1
+  name: asr-flask
   labels:
     app: asr-flask
-    version: v1
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: asr-flask
-      version: v1
   template:
     metadata:
       labels:
         app: asr-flask
-        version: v1
     spec:
       containers:
       - name: asr-flask
